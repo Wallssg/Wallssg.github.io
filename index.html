@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wallace Santos — Automações e Sistemas Sob Medida</title>
+  <meta name="description" content="Automações de processos e portais ou sistemas sob medida para empresas no Brasil. Atendimento 100% remoto.">
+  <script>
+    (function () {
+      var salvo = localStorage.getItem("tema");
+      var prefereEscuro = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (salvo === "dark" || (!salvo && prefereEscuro)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="container topo-conteudo">
+      <a href="#inicio" class="marca">Wallace Santos</a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#problemas">Problemas</a>
+        <a href="#ofertas">Serviços</a>
+        <a href="#prototipo">Protótipo</a>
+        <a href="#demonstracoes">Demonstrações</a>
+        <button id="tema-toggle" class="btn-tema" type="button" aria-label="Alternar modo escuro" title="Alternar modo escuro">
+          <span id="tema-icone" aria-hidden="true">🌙</span>
+        </button>
+        <a href="#contato" class="btn btn-sm">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Atendimento 100% remoto para todo o Brasil</p>
+          <h1>Reduza tarefas manuais e organize os processos da sua empresa</h1>
+          <p class="subtitulo">
+            Desenvolvo automações de processos e portais ou sistemas sob medida para
+            empresas — soluções enxutas, práticas e sem exigir grandes investimentos
+            em tecnologia.
+          </p>
+          <div class="acoes">
+            <a href="mailto:wallacessg.tech@gmail.com?subject=Conversa%20sobre%20automa%C3%A7%C3%A3o%20ou%20sistema%20sob%20medida" class="btn btn-primario">
+              Enviar e-mail
+            </a>
+            <a href="#demonstracoes" class="btn btn-secundario">
+              Ver demonstrações
+            </a>
+          </div>
+          <p class="nota-horario">
+            Conversa inicial sem compromisso pelo e-mail <strong>wallacessg.tech@gmail.com</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="problemas" class="secao">
+      <div class="container">
+        <h2>Problemas comuns que ajudo a resolver</h2>
+        <p class="intro">
+          Muitas empresas crescem mantendo controles manuais que consomem horas da
+          equipe toda semana.
+        </p>
+        <div class="grid-4">
+          <article class="card">
+            <h3>Planilhas espalhadas</h3>
+            <p>Informações duplicadas em vários arquivos, com risco constante de erro ou versão desatualizada.</p>
+          </article>
+          <article class="card">
+            <h3>Retrabalho diário</h3>
+            <p>Horas gastas copiando dados de PDFs, conferindo documentos ou montando relatórios repetitivos.</p>
+          </article>
+          <article class="card">
+            <h3>Preso no WhatsApp</h3>
+            <p>Pedidos, solicitações e cobranças de status misturados em conversas sem histórico organizado.</p>
+          </article>
+          <article class="card">
+            <h3>Falta de visibilidade</h3>
+            <p>Dificuldade para saber o andamento de entregas, ordens de serviço ou atendimentos em aberto.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="ofertas" class="secao secao-clara">
+      <div class="container">
+        <h2>Como posso ajudar</h2>
+        <p class="intro">
+          Duas frentes enxutas, com escopo bem definido e possibilidade de combinar automação
+          e portal na mesma solução.
+        </p>
+        <div class="grid-2">
+          <article class="card card-oferta">
+            <span class="tag">Oferta 1</span>
+            <h3>Automação de Processos e Tarefas Manuais</h3>
+            <p>
+              Para equipes que perdem tempo repetindo tarefas administrativas ou operacionais
+              todos os dias.
+            </p>
+            <ul>
+              <li>Consolidação automática de planilhas Excel/CSV e geração de relatórios</li>
+              <li>Leitura e extração de informações de PDFs e documentos</li>
+              <li>Envio automático de avisos, atualizações e relatórios por e-mail</li>
+              <li>Integrações entre arquivos, planilhas e sistemas</li>
+            </ul>
+          </article>
+
+          <article class="card card-oferta">
+            <span class="tag">Oferta 2</span>
+            <h3>Portais e Sistemas Sob Medida</h3>
+            <p>
+              Para centralizar a operação interna ou dar autonomia ao cliente acompanhar o
+              próprio pedido ou serviço.
+            </p>
+            <ul>
+              <li>Portal do cliente para consultar entregas, pedidos ou ordens de serviço</li>
+              <li>Painel administrativo interno para substituir planilhas compartilhadas</li>
+              <li>Cadastro, busca, filtros e histórico em banco de dados</li>
+              <li>Integração com automações para atualizar status automaticamente</li>
+            </ul>
+          </article>
+        </div>
+        <p class="modalidades">
+          <strong>Modalidades comerciais:</strong> projeto fechado (escopo, prazo e valor
+          combinados antes) ou projeto com manutenção e suporte mensal opcional.
+        </p>
+      </div>
+    </section>
+
+    <section id="prototipo" class="secao">
+      <div class="container">
+        <h2>Veja funcionando antes de decidir: protótipo com dados fictícios</h2>
+        <p class="intro">
+          Você não precisa compartilhar dados confidenciais da empresa nem contratar no escuro
+          para visualizar a solução.
+        </p>
+        <div class="grid-3">
+          <article class="passo">
+            <span class="numero">1</span>
+            <h3>Entendimento rápido</h3>
+            <p>Conversamos sobre como o processo funciona hoje e quais informações entram e saem — sem dados reais.</p>
+          </article>
+          <article class="passo">
+            <span class="numero">2</span>
+            <h3>Protótipo demonstrativo</h3>
+            <p>Monto uma demonstração enxuta usando dados inventados, estruturada conforme a realidade do seu negócio.</p>
+          </article>
+          <article class="passo">
+            <span class="numero">3</span>
+            <h3>Validação e proposta</h3>
+            <p>Apresento remotamente. Se fizer sentido, fechamos escopo, prazo e valor para construir a versão definitiva.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="demonstracoes" class="secao secao-clara">
+      <div class="container">
+        <h2>Exemplos de demonstrações</h2>
+        <p class="intro">
+          Projetos demonstrativos criados com <strong>dados fictícios</strong> para ilustrar
+          possibilidades práticas por segmento.
+        </p>
+        <div class="grid-3">
+          <article class="card">
+            <span class="tag">Disponível para demo · Transportadoras</span>
+            <h3>Portal de Acompanhamento de Entregas</h3>
+            <p>
+              Consulta de status por código de remessa para o cliente e painel interno para a
+              equipe atualizar ocorrências sem depender só do WhatsApp.
+            </p>
+          </article>
+          <article class="card">
+            <span class="tag">Disponível para demo · Clínicas e Serviços</span>
+            <h3>Painel de Solicitações e Triagem</h3>
+            <p>
+              Centralização de pedidos de atendimento, documentos e retornos em fila organizada
+              com status claros para a recepção.
+            </p>
+          </article>
+          <article class="card">
+            <span class="tag">Disponível para demo · Administrativo</span>
+            <h3>Automação de Planilhas e Relatórios</h3>
+            <p>
+              Leitura automática de arquivos semanais, conferência de pendências e geração de
+              relatório consolidado em Excel pronto para decisão.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" class="secao secao-contato">
+      <div class="container contato-box">
+        <div>
+          <h2>Vamos conversar sobre a sua rotina?</h2>
+          <p>
+            Atendimento <strong>100% remoto para todo o Brasil</strong>. Envie um e-mail
+            contando brevemente qual processo gostaria de organizar ou automatizar —
+            conversamos por lá sem compromisso.
+          </p>
+        </div>
+        <div class="acoes">
+          <a href="mailto:wallacessg.tech@gmail.com?subject=Contato%20pela%20p%C3%A1gina" class="btn btn-primario">
+            wallacessg.tech@gmail.com
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-conteudo">
+      <span>Wallace Santos — Automações e Sistemas Sob Medida</span>
+      <span>Atendimento remoto · Brasil</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var botao = document.getElementById("tema-toggle");
+      var icone = document.getElementById("tema-icone");
+      function atualizarIcone() {
+        var escuro = document.documentElement.getAttribute("data-theme") === "dark";
+        icone.textContent = escuro ? "☀️" : "🌙";
+        botao.setAttribute("aria-label", escuro ? "Ativar modo claro" : "Ativar modo escuro");
+        botao.setAttribute("title", escuro ? "Ativar modo claro" : "Ativar modo escuro");
+      }
+      atualizarIcone();
+      botao.addEventListener("click", function () {
+        var escuro = document.documentElement.getAttribute("data-theme") === "dark";
+        if (escuro) {
+          document.documentElement.removeAttribute("data-theme");
+          localStorage.setItem("tema", "light");
+        } else {
+          document.documentElement.setAttribute("data-theme", "dark");
+          localStorage.setItem("tema", "dark");
+        }
+        atualizarIcone();
+      });
+    })();
+  </script>
+</body>
+</html>
