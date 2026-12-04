@@ -1,0 +1,159 @@
+/*
+ * Ajustes específicos do Protótipo 1 (TransRota Express) sobre /base/estilo_base.css.
+ * Para adaptar a um cliente específico, sobrescreva --marca, --marca-hover e --marca-suave aqui.
+ */
+
+.busca-barra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.busca-barra input {
+  flex: 1;
+  min-width: 240px;
+}
+
+.exemplos-linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.exemplos-rotulo {
+  font-size: var(--texto-sm);
+  color: var(--texto-ter);
+}
+
+.chip-codigo {
+  background: var(--superficie-alt);
+  color: var(--texto-sec);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 5px 10px;
+  font: inherit;
+  font-size: var(--texto-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+}
+
+.chip-codigo:hover {
+  border-color: var(--marca);
+  color: var(--marca);
+  background: var(--marca-suave);
+}
+
+.rastreio-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 20px;
+  margin-top: 20px;
+  align-items: start;
+}
+
+.remessa-topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--borda);
+}
+
+.remessa-codigo {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--texto);
+  line-height: 1.2;
+}
+
+.remessa-sub {
+  font-size: var(--texto-sm);
+  color: var(--texto-sec);
+  margin-top: 3px;
+}
+
+.alerta-pendencia {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--st-erro-suave);
+  border: 1px solid var(--st-erro-borda);
+  border-left: 3px solid var(--st-erro);
+  border-radius: var(--raio);
+  padding: 11px 14px;
+  margin-bottom: 20px;
+  font-size: var(--texto-sm);
+  color: var(--st-erro);
+}
+
+.alerta-pendencia svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.ficha-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--borda);
+}
+
+.campo-rotulo {
+  display: block;
+  font-size: var(--texto-sm);
+  font-weight: 500;
+  color: var(--texto-ter);
+  margin-bottom: 3px;
+}
+
+.campo-valor {
+  font-size: var(--texto-base);
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.painel-tabela {
+  padding: 18px 20px;
+}
+
+.filtros-linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.filtros-linha input {
+  flex: 1;
+  min-width: 240px;
+}
+
+.acoes-celula {
+  display: flex;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.celula-nowrap {
+  white-space: nowrap;
+}
+
+@media (max-width: 980px) {
+  .rastreio-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .ficha-grid {
+    grid-template-columns: 1fr;
+  }
+}

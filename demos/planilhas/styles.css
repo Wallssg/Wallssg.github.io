@@ -1,0 +1,146 @@
+/*
+ * Personalização de marca e layout específico do Protótipo 3 (ConsolidaOps — Planilhas)
+ * sobre ../_base/estilo_base.css (conforme DESIGN.md).
+ */
+
+:root {
+  --marca: #047857;
+  --marca-hover: #065F46;
+  --marca-suave: #ECFDF5;
+  --marca-contraste: #FFFFFF;
+}
+
+[data-theme="dark"] {
+  --marca: #10B981;
+  --marca-hover: #059669;
+  --marca-suave: rgba(16, 185, 129, 0.14);
+  --marca-contraste: #FFFFFF;
+}
+
+.painel-tabela {
+  padding: 18px 20px;
+}
+
+.arquivos-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.arquivo-meta {
+  font-size: var(--texto-sm);
+  color: var(--texto-ter);
+}
+
+.subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.subtabs-excel {
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--borda);
+  padding-bottom: 10px;
+}
+
+.subtab {
+  background: var(--superficie-alt);
+  color: var(--texto-sec);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 7px 13px;
+  font: inherit;
+  font-size: var(--texto-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.subtab:hover {
+  color: var(--texto);
+  background: var(--hover);
+}
+
+.subtab.ativa {
+  background: var(--marca-suave);
+  color: var(--marca);
+  border-color: var(--marca);
+  font-weight: 600;
+}
+
+.subvisao {
+  display: none;
+}
+
+.subvisao.ativa {
+  display: block;
+}
+
+.resumo-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.filtros-linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.filtros-linha input {
+  flex: 1;
+  min-width: 220px;
+}
+
+.celula-principal {
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.celula-sub {
+  font-size: var(--texto-sm);
+  color: var(--texto-ter);
+  margin-top: 2px;
+}
+
+.celula-nowrap {
+  white-space: nowrap;
+}
+
+.flags-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.linha-alerta td {
+  background: rgba(217, 119, 6, 0.03);
+}
+
+[data-theme="dark"] .linha-alerta td {
+  background: rgba(251, 191, 36, 0.04);
+}
+
+.texto-vazio {
+  color: var(--st-erro);
+  font-style: italic;
+}
+
+.tabela-vazia {
+  text-align: center;
+  padding: 28px;
+  color: var(--texto-sec);
+}
+
+@media (max-width: 980px) {
+  .resumo-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clínica Vida Plena | Painel de Solicitações e Triagem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      if (localStorage.getItem("clinica_tema") === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../_base/estilo_base.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-marca">
+        <span class="monograma">VP</span>
+        <div>
+          <div class="marca-nome">Clínica Vida Plena</div>
+          <div class="marca-desc">Solicitações e triagem</div>
+        </div>
+      </div>
+
+      <div class="nav-grupo-titulo">Navegação</div>
+      <nav class="nav-lista" role="tablist" aria-label="Visões do painel">
+        <button id="aba-paciente" class="nav-item ativa" role="tab" aria-selected="true" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Acompanhar protocolo</span>
+        </button>
+
+        <button id="aba-recepcao" class="nav-item" role="tab" aria-selected="false" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+            <line x1="9" y1="10" x2="9" y2="20"></line>
+          </svg>
+          <span>Fila de triagem</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-divisor"></div>
+
+      <div class="nav-grupo-titulo">Ações rápidas</div>
+      <div class="nav-lista">
+        <button id="atalho-nova" class="nav-item" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Nova solicitação</span>
+        </button>
+
+        <a href="./fila_triagem_clinica.xlsx" download="fila_triagem_clinica.xlsx" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Exportar Excel (.xlsx)</span>
+        </a>
+      </div>
+
+      <div class="sidebar-rodape">
+        <div class="selo-demo">
+          <strong>Ambiente demonstrativo</strong>
+          Dados fictícios e fluxo administrativo (sem prontuário ou CPF).
+        </div>
+
+        <button id="tema-toggle" class="btn-tema-sidebar" type="button" aria-label="Ativar tema escuro">
+          <span>
+            <svg id="icone-lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg id="icone-sol" class="oculto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <span id="tema-texto">Tema escuro</span>
+          </span>
+        </button>
+
+        <a href="../../" class="nav-item" style="margin-bottom:6px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Voltar ao portfólio</span>
+        </a>
+
+        <div class="assinatura">Protótipo por Wallace Santos</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <!-- VISÃO 1: ACOMPANHAR PROTOCOLO (PÚBLICA / MASCARADA LGPD) -->
+      <section id="visao-paciente" class="visao ativa" aria-labelledby="aba-paciente">
+        <header class="pagina-cabecalho">
+          <div>
+            <h1>Acompanhamento de solicitação</h1>
+            <p>Consulte o andamento da triagem e a conferência de documentos pelo número de protocolo.</p>
+          </div>
+        </header>
+
+        <div class="painel">
+          <form id="form-consulta" class="busca-barra">
+            <input
+              id="input-protocolo"
+              type="text"
+              class="tabular"
+              placeholder="Informe o protocolo (ex.: CL-001)"
+              autocomplete="off"
+              required
+            >
+            <button type="submit" class="btn btn-primario">Consultar protocolo</button>
+          </form>
+
+          <div class="exemplos-linha">
+            <span class="exemplos-rotulo">Protocolos de exemplo:</span>
+            <button type="button" class="chip-codigo tabular" data-protocolo="CL-001">CL-001 (Agendada)</button>
+            <button type="button" class="chip-codigo tabular" data-protocolo="CL-002">CL-002 (Pendência de docs)</button>
+            <button type="button" class="chip-codigo tabular" data-protocolo="CL-003">CL-003 (Concluída)</button>
+            <button type="button" class="chip-codigo tabular" data-protocolo="CL-004">CL-004 (Em conferência)</button>
+            <button type="button" class="chip-codigo tabular" data-protocolo="CL-006">CL-006 (Recebida)</button>
+          </div>
+        </div>
+
+        <div id="consulta-erro" class="alerta-erro oculto" style="margin-top:16px" role="alert"></div>
+
+        <div id="consulta-resultado" class="consulta-layout oculto">
+          <article class="painel">
+            <div class="protocolo-topo">
+              <div>
+                <span class="campo-rotulo">Protocolo de atendimento</span>
+                <div id="res-protocolo" class="protocolo-codigo tabular">-</div>
+                <div id="res-atualizado" class="protocolo-sub tabular">-</div>
+              </div>
+              <span id="res-badge" class="status-tag">
+                <span class="status-ponto"></span>
+                <span id="res-badge-texto">-</span>
+              </span>
+            </div>
+
+            <div id="barra-progresso" class="stepper" aria-label="Etapas da triagem"></div>
+
+            <div id="alerta-pendencia" class="alerta-pendencia oculto">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+              <span id="alerta-pendencia-texto"></span>
+            </div>
+
+            <div class="ficha-grid">
+              <div>
+                <span class="campo-rotulo">Titular (mascarado — LGPD)</span>
+                <div id="res-paciente" class="campo-valor">-</div>
+              </div>
+              <div>
+                <span class="campo-rotulo">Especialidade</span>
+                <div id="res-especialidade" class="campo-valor">-</div>
+              </div>
+              <div>
+                <span class="campo-rotulo">Tipo de solicitação</span>
+                <div id="res-tipo" class="campo-valor">-</div>
+              </div>
+              <div>
+                <span class="campo-rotulo">Convênio</span>
+                <div id="res-convenio" class="campo-valor">-</div>
+              </div>
+              <div>
+                <span class="campo-rotulo">Situação dos documentos</span>
+                <div id="res-documentos" class="campo-valor">-</div>
+              </div>
+              <div>
+                <span class="campo-rotulo">Previsão de retorno</span>
+                <div id="res-previsao" class="campo-valor tabular">-</div>
+              </div>
+            </div>
+
+            <div class="nota-publica-box">
+              <span class="campo-rotulo">Orientação da recepção</span>
+              <p id="res-observacao" class="nota-publica-texto">-</p>
+            </div>
+          </article>
+
+          <article class="painel">
+            <h2 class="painel-titulo">Histórico da triagem</h2>
+            <ol id="res-timeline" class="timeline"></ol>
+          </article>
+        </div>
+      </section>
+
+      <!-- VISÃO 2: FILA DE TRIAGEM (RECEPÇÃO) -->
+      <section id="visao-recepcao" class="visao" aria-labelledby="aba-recepcao">
+        <header class="pagina-cabecalho">
+          <div>
+            <h1>Fila de triagem</h1>
+            <p>Centralize solicitações de atendimento, confira pendências de documentos e atualize retornos.</p>
+          </div>
+          <div class="acoes-grupo">
+            <button id="btn-nova-solicitacao" type="button" class="btn btn-primario">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              Nova solicitação
+            </button>
+            <a id="link-exportar" href="./fila_triagem_clinica.xlsx" download="fila_triagem_clinica.xlsx" class="btn btn-secundario">Exportar .xlsx</a>
+            <button id="btn-resetar" type="button" class="btn btn-secundario">Restaurar demo</button>
+          </div>
+        </header>
+
+        <div id="kpis" class="kpi-faixa"></div>
+
+        <div class="painel painel-tabela">
+          <div class="filtros-linha">
+            <input
+              id="filtro-busca"
+              type="search"
+              maxlength="120"
+              placeholder="Buscar por protocolo, paciente, especialidade ou convênio..."
+            >
+            <select id="filtro-status" aria-label="Filtrar por status">
+              <option value="">Todos os status</option>
+              <option value="Recebida">Recebida</option>
+              <option value="Conferência de documentos">Conferência de documentos</option>
+              <option value="Agendada">Agendada</option>
+              <option value="Pendência de documentos">Pendência de documentos</option>
+              <option value="Concluída">Concluída</option>
+            </select>
+            <select id="filtro-especialidade" aria-label="Filtrar por especialidade">
+              <option value="">Todas as especialidades</option>
+              <option value="Cardiologia">Cardiologia</option>
+              <option value="Clínica Geral">Clínica Geral</option>
+              <option value="Dermatologia">Dermatologia</option>
+              <option value="Fisioterapia">Fisioterapia</option>
+              <option value="Nutrição">Nutrição</option>
+              <option value="Oftalmologia">Oftalmologia</option>
+              <option value="Ortopedia">Ortopedia</option>
+            </select>
+          </div>
+
+          <div class="tabela-wrapper">
+            <table class="tabela">
+              <thead>
+                <tr>
+                  <th>Protocolo</th>
+                  <th>Paciente</th>
+                  <th>Especialidade</th>
+                  <th>Documentos</th>
+                  <th>Status</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-solicitacoes"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: NOVA SOLICITAÇÃO -->
+  <dialog id="modal-nova" class="modal">
+    <form id="form-nova" class="modal-conteudo" novalidate>
+      <div class="modal-topo">
+        <h2>Registrar nova solicitação</h2>
+        <button type="button" class="btn-fechar" data-fechar="modal-nova" aria-label="Fechar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="form-grid">
+        <label>
+          Nome do paciente *
+          <input name="paciente_nome" required placeholder="Ex.: Juliana Mendes">
+        </label>
+        <label>
+          WhatsApp / telefone (recepção)
+          <input name="contato_curto" class="tabular" placeholder="Ex.: (19) 99000-1234">
+        </label>
+        <label>
+          Convênio ou particular *
+          <input name="convenio" required placeholder="Ex.: Unimed Regional">
+        </label>
+        <label>
+          Especialidade *
+          <input name="especialidade" required placeholder="Ex.: Cardiologia">
+        </label>
+        <label>
+          Tipo de solicitação *
+          <input name="tipo_solicitacao" required placeholder="Ex.: Autorização de exame">
+        </label>
+        <label>
+          Previsão de retorno *
+          <input name="previsao_retorno" class="tabular" required placeholder="Ex.: 05/12/2026">
+        </label>
+        <label>
+          Situação dos documentos
+          <select name="status_documentos" id="nova-docs">
+            <option value="Completos">Completos</option>
+            <option value="Guia pendente">Guia pendente</option>
+            <option value="Carteirinha pendente">Carteirinha pendente</option>
+            <option value="Pedido médico pendente">Pedido médico pendente</option>
+          </select>
+        </label>
+        <label>
+          Prioridade
+          <select name="prioridade" id="nova-prioridade">
+            <option value="Normal">Normal</option>
+            <option value="Preferencial">Preferencial</option>
+            <option value="Urgente">Urgente</option>
+          </select>
+        </label>
+      </div>
+      <label class="campo-cheio">
+        Orientação pública (visível na consulta por protocolo)
+        <input name="observacao_publica" placeholder="Ex.: Documentação recebida e encaminhada para conferência.">
+      </label>
+      <label class="campo-cheio">
+        Nota interna da recepção (não exibida ao paciente)
+        <input name="nota_interna" placeholder="Ex.: Paciente prefere contato após as 14h.">
+      </label>
+      <div class="modal-acoes">
+        <button type="button" class="btn btn-secundario" data-fechar="modal-nova">Cancelar</button>
+        <button type="submit" class="btn btn-primario">Salvar solicitação</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL: ATUALIZAR TRIAGEM -->
+  <dialog id="modal-triagem" class="modal">
+    <form id="form-triagem" class="modal-conteudo" novalidate>
+      <div class="modal-topo">
+        <h2>Atualizar <span id="tr-protocolo-titulo" class="tabular"></span></h2>
+        <button type="button" class="btn-fechar" data-fechar="modal-triagem" aria-label="Fechar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <input type="hidden" name="protocolo" id="tr-protocolo">
+      <div class="form-grid">
+        <label>
+          Etapa da triagem *
+          <select name="status" id="tr-status" required>
+            <option value="Recebida">Recebida</option>
+            <option value="Conferência de documentos">Conferência de documentos</option>
+            <option value="Agendada">Agendada</option>
+            <option value="Pendência de documentos">Pendência de documentos</option>
+            <option value="Concluída">Concluída</option>
+          </select>
+        </label>
+        <label>
+          Situação dos documentos *
+          <select name="status_documentos" id="tr-docs" required>
+            <option value="Completos">Completos</option>
+            <option value="Guia pendente">Guia pendente</option>
+            <option value="Carteirinha pendente">Carteirinha pendente</option>
+            <option value="Pedido médico pendente">Pedido médico pendente</option>
+          </select>
+        </label>
+        <label>
+          Previsão de retorno *
+          <input name="previsao_retorno" id="tr-previsao" class="tabular" required placeholder="DD/MM/AAAA">
+        </label>
+      </div>
+      <label class="campo-cheio">
+        Orientação pública (visível no acompanhamento)
+        <input name="observacao_publica" id="tr-obs-publica" placeholder="Ex.: Guia aprovada e atendimento confirmado.">
+      </label>
+      <label class="campo-cheio">
+        Nota interna da recepção
+        <input name="nota_interna" id="tr-nota-interna" placeholder="Ex.: Confirmado com operadora via portal.">
+      </label>
+      <div class="modal-acoes">
+        <button type="button" class="btn btn-secundario" data-fechar="modal-triagem">Cancelar</button>
+        <button type="submit" class="btn btn-primario">Salvar atualização</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast oculto" role="status" aria-live="polite"></div>
+
+  <script src="../_base/componentes_base.js"></script>
+  <script src="./mock_api.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
